@@ -1,0 +1,41 @@
+# --- never commit: footage, datasets, model weights, caches, generated outputs ---
+data/
+models/
+runtime/
+artifacts/
+footage/
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.y4m
+*.npz
+*.npy
+*.zip
+*.bundle
+# model weights (fetched by scripts/fetch_models.py; never via Git or Git LFS)
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.bin
+# python / node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+frontend/node_modules/
+frontend/dist/
+# local / secrets
+.env
+.env.*
+*.log
+.DS_Store
+.claude/
+.vscode/
+.idea/

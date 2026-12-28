@@ -1,0 +1,98 @@
+{
+ "_note": "Pinned model downloads for scripts/fetch_models.py. Weights are fetched from Hugging Face at a fixed revision and checked against SHA-256. They are never redistributed by this repository. Licences: MODEL_LICENSES.md.",
+ "models": {
+  "sam2.1-small": {
+   "required": true,
+   "flag": "",
+   "role": "click / box / brush selection and video tracking (default)",
+   "repo": "facebook/sam2.1-hiera-small",
+   "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+   "folder": "sam2.1-hiera-small",
+   "licence": "Apache-2.0",
+   "files": [
+    "config.json",
+    "preprocessor_config.json",
+    "processor_config.json",
+    "video_preprocessor_config.json",
+    "model.safetensors"
+   ],
+   "weights": "model.safetensors",
+   "bytes": 184305280,
+   "sha256": "0a4067b11ce1e23d5229203f11c718a823060d15a4b23fa2372a7d4b77cbbc60"
+  },
+  "grounding-dino-base": {
+   "required": false,
+   "flag": "--people",
+   "role": "'remove all people' text-prompt detector (optional)",
+   "repo": "IDEA-Research/grounding-dino-base",
+   "revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "folder": "grounding-dino-base",
+   "licence": "Apache-2.0",
+   "files": [
+    "config.json",
+    "preprocessor_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.txt",
+    "model.safetensors"
+   ],
+   "weights": "model.safetensors",
+   "bytes": 933400872,
+   "sha256": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21"
+  },
+  "lama": {
+   "required": false,
+   "flag": "--lama",
+   "role": "HYBRID generative fallback for never-observed pixels, labelled GENERATED (optional)",
+   "repo": "Carve/LaMa-ONNX",
+   "revision": "c3c0c9e468934d62e79c329e35d82dd09ff8c444",
+   "folder": "lama",
+   "licence": "Apache-2.0 (see MODEL_LICENSES.md for the training-data caveat)",
+   "files": [
+    "lama_fp32.onnx"
+   ],
+   "weights": "lama_fp32.onnx",
+   "bytes": 208044816,
+   "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6"
+  },
+  "sam2.1-base-plus": {
+   "required": false,
+   "flag": "--sam base-plus",
+   "role": "larger SAM 2.1 (XRAY_SAM=base-plus), 2.6x slower on Apple M4 (optional)",
+   "repo": "facebook/sam2.1-hiera-base-plus",
+   "revision": "b7320756a13354e7530a63935656d35b2f91a290",
+   "folder": "sam2.1-hiera-base-plus",
+   "licence": "Apache-2.0",
+   "files": [
+    "config.json",
+    "preprocessor_config.json",
+    "processor_config.json",
+    "video_preprocessor_config.json",
+    "model.safetensors"
+   ],
+   "weights": "model.safetensors",
+   "bytes": 323476296,
+   "sha256": "2012733a0de5d03efd1bba550a2847c4551be9ef2e0d497c83074df66189f780"
+  },
+  "sam2.1-tiny": {
+   "required": false,
+   "flag": "--sam tiny",
+   "role": "smallest SAM 2.1 (XRAY_SAM=tiny); fails on single clicks on thin or fast subjects (optional)",
+   "repo": "facebook/sam2.1-hiera-tiny",
+   "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+   "folder": "sam2.1-hiera-tiny",
+   "licence": "Apache-2.0",
+   "files": [
+    "config.json",
+    "preprocessor_config.json",
+    "processor_config.json",
+    "video_preprocessor_config.json",
+    "model.safetensors"
+   ],
+   "weights": "model.safetensors",
+   "bytes": 155908064,
+   "sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7"
+  }
+ }
+}
