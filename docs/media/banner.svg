@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="PROJECT X-RAY: remove people from videos using information already captured in other frames">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#d9d9cf" stroke-width="1"/>
+    </pattern>
+    <pattern id="checker" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#ffffff"/><rect width="8" height="8" fill="#ff4d4d"/><rect x="8" y="8" width="8" height="8" fill="#ff4d4d"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="360" fill="#f4f4ec"/>
+  <rect width="1280" height="360" fill="url(#grid)"/>
+  <!-- title block -->
+  <rect x="58" y="58" width="640" height="150" fill="#111"/>
+  <rect x="48" y="48" width="640" height="150" fill="#dfff4f" stroke="#111" stroke-width="6"/>
+  <text x="76" y="104" font-family="Poppins, 'Arial Black', Helvetica, Arial, sans-serif" font-weight="800" font-size="30" fill="#111" letter-spacing="2">TECH SIDE QUEST · 007</text>
+  <text x="72" y="176" font-family="Poppins, 'Arial Black', Helvetica, Arial, sans-serif" font-weight="900" font-size="68" fill="#111">PROJECT X-RAY</text>
+  <!-- tagline -->
+  <rect x="48" y="232" width="760" height="70" fill="#fff" stroke="#111" stroke-width="4"/>
+  <text x="68" y="262" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-weight="700" font-size="20" fill="#111">Remove people from videos using information</text>
+  <text x="68" y="288" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-weight="700" font-size="20" fill="#111">already captured in other frames.</text>
+  <!-- chips -->
+  <g font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-weight="700" font-size="16" fill="#111">
+    <rect x="48" y="316" width="86" height="30" fill="#9fd8ff" stroke="#111" stroke-width="3"/><text x="64" y="337">FREE</text>
+    <rect x="146" y="316" width="96" height="30" fill="#c9b8ff" stroke="#111" stroke-width="3"/><text x="162" y="337">LOCAL</text>
+    <rect x="254" y="316" width="156" height="30" fill="#dfff4f" stroke="#111" stroke-width="3"/><text x="270" y="337">OPEN SOURCE</text>
+    <rect x="422" y="316" width="196" height="30" fill="#fff" stroke="#111" stroke-width="3"/><text x="438" y="337">v0.1 EXPERIMENTAL</text>
+  </g>
+  <!-- three-frame motif: target with hole, other moment, recovered -->
+  <g stroke="#111" stroke-width="4">
+    <rect x="860" y="48" width="180" height="120" fill="#fff"/>
+    <rect x="1060" y="48" width="180" height="120" fill="#fff"/>
+    <rect x="960" y="196" width="180" height="120" fill="#fff"/>
+  </g>
+  <g font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="#111">
+    <text x="868" y="66">FRAME 200</text><text x="1068" y="66">FRAME 417</text><text x="968" y="214">RESULT</text>
+  </g>
+  <!-- background stripes in each frame -->
+  <g fill="#9fd8ff"><rect x="864" y="120" width="172" height="44"/><rect x="1064" y="120" width="172" height="44"/><rect x="964" y="268" width="172" height="44"/></g>
+  <g fill="#c9b8ff"><rect x="900" y="80" width="40" height="40"/><rect x="1100" y="80" width="40" height="40"/><rect x="1000" y="228" width="40" height="40"/></g>
+  <!-- person in target (hole), absent in source -->
+  <rect x="955" y="76" width="44" height="88" fill="url(#checker)" stroke="#111" stroke-width="3"/>
+  <rect x="1155" y="76" width="44" height="88" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="6 5"/>
+  <rect x="1055" y="224" width="44" height="88" fill="none" stroke="#dfff4f" stroke-width="4"/>
+  <!-- arrow from source to result -->
+  <path d="M1177 172 L1177 186 L1120 186 L1120 200" fill="none" stroke="#111" stroke-width="4"/>
+  <path d="M1112 194 L1120 206 L1128 194 Z" fill="#111"/>
+  <text x="1150" y="340" text-anchor="end" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="#111">observed · not generated</text>
+</svg>
