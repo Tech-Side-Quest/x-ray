@@ -165,9 +165,15 @@ def test_peak_memory_works_without_the_unix_resource_module(monkeypatch):
     """Windows has no `resource` module: the engine used to fail at import (CI, windows-latest). Linux reports
     ru_maxrss in KiB, macOS in bytes: both must give MiB."""
     import sys
+    import types
     assert 1 < C.peak_rss_mb() < 1e6
+    # Simulate Windows: no `resource`, psutil reports the peak working set (psutil on Linux itself imports resource,
+    # so the real psutil can't be used once resource is hidden).
+    fake = types.SimpleNamespace(Process=lambda: types.SimpleNamespace(
+        memory_info=lambda: types.SimpleNamespace(rss=100 * 2 ** 20, peak_wset=300 * 2 ** 20)))
     monkeypatch.setitem(sys.modules, "resource", None)          # import resource -> ImportError
-    assert 1 < C.peak_rss_mb() < 1e6
+    monkeypatch.setitem(sys.modules, "psutil", fake)
+    assert C.peak_rss_mb() == 300
 
 
 def test_no_module_imports_resource_at_top_level():
