@@ -22,7 +22,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import resource
 import time
 from dataclasses import dataclass, field
 
@@ -449,7 +448,7 @@ def main(argv=None):
             f0 = fr(0)
             encode((fr(t) for t in range(len(sc.frames))), outd / f"{name}.mp4", 24.0, (f0.shape[1], f0.shape[0]), None, crf=20)
         json.dump(results, open(outd / "results.json", "w"), indent=1)
-    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20
+    peak = dcomp.C.peak_rss_mb()
     results["_meta"] = {"engines": engines, "peak_rss_mb": round(peak, 1), "T": T0, "size": [W0, H0],
                         "columns_in_strips": ["input", "ground truth"] + engines}
     json.dump(results, open(outd / "results.json", "w"), indent=1)

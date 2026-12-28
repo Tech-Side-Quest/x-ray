@@ -158,3 +158,20 @@ def test_procedural_figure_is_deterministic_and_animated():
 def test_default_cutouts_never_needs_davis(monkeypatch, tmp_path):
     monkeypatch.setattr(dcomp, "DAVIS", tmp_path / "nothing")
     assert isinstance(dcomp.default_cutouts(), dcomp.ProceduralCutouts)
+
+
+# ------------------------------------------------------------------------------------------------ portability
+def test_peak_memory_works_without_the_unix_resource_module(monkeypatch):
+    """Windows has no `resource` module: the engine used to fail at import (CI, windows-latest). Linux reports
+    ru_maxrss in KiB, macOS in bytes: both must give MiB."""
+    import sys
+    assert 1 < C.peak_rss_mb() < 1e6
+    monkeypatch.setitem(sys.modules, "resource", None)          # import resource -> ImportError
+    assert 1 < C.peak_rss_mb() < 1e6
+
+
+def test_no_module_imports_resource_at_top_level():
+    import pathlib
+    for p in pathlib.Path(C.ROOT / "xray").glob("*.py"):
+        lines = [l for l in p.read_text().splitlines() if l.startswith("import resource")]
+        assert not lines, p.name

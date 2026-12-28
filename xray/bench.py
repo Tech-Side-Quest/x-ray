@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import resource
 import sys
 import time
 from pathlib import Path
@@ -65,8 +64,8 @@ def masks_for(scene, dil_remove=2, dil_excl=4):
 
 
 def rss_mb():
-    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return r / (1024 * 1024) if sys.platform == "darwin" else r / 1024
+    from .config import peak_rss_mb
+    return peak_rss_mb()
 
 
 def run_scene(name, methods, T, out_dir: Path | None, strips=True):

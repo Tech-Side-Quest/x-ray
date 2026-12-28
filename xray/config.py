@@ -20,6 +20,20 @@ class ModelMissing(RuntimeError):
                          f"Run: python scripts/fetch_models.py{(' ' + flag) if flag else ''}")
 
 
+def peak_rss_mb() -> float:
+    """Peak resident memory of this process in MiB, on every OS.
+    ru_maxrss is bytes on macOS and KiB on Linux; Windows has no `resource` module (psutil peak working set)."""
+    try:
+        import resource
+        import sys
+        r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return r / 2 ** 20 if sys.platform == "darwin" else r / 1024
+    except ImportError:
+        import psutil
+        mi = psutil.Process().memory_info()
+        return getattr(mi, "peak_wset", mi.rss) / 2 ** 20
+
+
 def require_model(path: Path, what: str, flag: str = "") -> None:
     if not path.exists():
         raise ModelMissing(what, path.parent.name, flag)

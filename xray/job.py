@@ -508,7 +508,6 @@ class Job:
             g = {k: v for k, v in (_r(gj, {}) or {}).items() if k != "seconds"}
             hsh.update(json.dumps(g, sort_keys=True).encode())
         inputs_sig = hsh.hexdigest()[:16]          # everything besides cfg that determines the evidence pass
-        import resource
         t0 = time.perf_counter()
         infos = []
         tot = {c: 0 for c in C.CATEGORY_NAMES}
@@ -617,7 +616,7 @@ class Job:
                    "engine": engine, "mode": mode, "hybrid": hybrid_stats, "evidence_from": from_run, "inputs_sig": inputs_sig, "bridged_px": bridged if base is None else base.get("bridged_px", 0),
                    "evidence_seconds": base.get("seconds") if base else None,
                    "seconds": round(dt, 1), "fps": round(T / dt, 2), "frames": T,
-                   "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, 1),
+                   "peak_rss_mb": round(C.peak_rss_mb(), 1),
                    "coverage": {"hole_px_total": int(sum(tot.values())),
                                 "observed": round(sum(tot[c] for c in C.OBSERVED) / hole_tot, 4),
                                 "unresolved": round(sum(tot[c] for c in C.UNRESOLVED) / hole_tot, 4),
@@ -691,7 +690,6 @@ class Job:
         mode = "clean_env" if cfg.env else "clean"
         _w(rd / "summary.json", {"id": rid, "label": label, "created": time.strftime("%Y-%m-%d %H:%M:%S"), "config": cfg.dict(),
                                  "complete": False, "engine": "cleanplate", "mode": mode})
-        import resource
         t0 = time.perf_counter()
         try:
             eng = CleanPlateEngine(fr, list(remove), list(exclude), list(protect), dyn, geo, cfg, base=base,
@@ -749,7 +747,7 @@ class Job:
                    "engine": "cleanplate", "mode": mode, "base_run": base_run, "inputs_sig": sig,
                    "seconds": round(dt, 1), "fps": round(T / dt, 2), "frames": T, "discovery_seconds": eng.an.seconds,
                    "selection_seconds": eng.seconds_pass1, "influence_px": eng.r_inf,
-                   "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, 1),
+                   "peak_rss_mb": round(C.peak_rss_mb(), 1),
                    "coverage": {"hole_px_total": int(sum(tot.values())), **cov(tot, n),
                                 "by_category": {C.CATEGORY_NAMES[c]: round(v / n, 5) for c, v in tot.items()}},
                    "person_coverage": {"px": int(sum(person.values())), **cov(person, npn)},

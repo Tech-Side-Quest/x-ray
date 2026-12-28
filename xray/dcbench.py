@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import resource
 import sys
 import time
 
@@ -104,8 +103,8 @@ for _name, _spec in MEM_VARIANTS.items():
 
 
 def rss_mb():
-    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return r / (1024 * 1024) if sys.platform == "darwin" else r / 1024
+    from .config import peak_rss_mb
+    return peak_rss_mb()
 
 
 def _label(img, txt):

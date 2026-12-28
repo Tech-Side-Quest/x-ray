@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import resource
 import sys
 import time
 from pathlib import Path
@@ -22,7 +21,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from .config import BENCH, DATA
+from .config import BENCH, DATA, peak_rss_mb
 from .metrics import boundary_f, iou
 
 DAVIS = DATA / "datasets" / "DAVIS"
@@ -66,7 +65,7 @@ def run(protocol, seqs, max_frames, variant=None):
                 F.append(boundary_f(p, g))
         r = {"seq": seq, "objects": len(ids), "frames": len(frames), "J": round(float(np.mean(J)), 4), "F": round(float(np.mean(F)), 4),
              "seconds": round(dt, 1), "fps_per_object": round(len(frames) * len(ids) / dt, 2),
-             "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, 1)}
+             "peak_rss_mb": round(peak_rss_mb(), 1)}
         rows.append(r)
         print(json.dumps(r), flush=True)
     return rows

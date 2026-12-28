@@ -29,7 +29,9 @@ and native-resolution export with the original audio.
 * The DAVIS dataset path is configurable (`XRAY_DAVIS`). Without DAVIS, the environmental benchmark and its tests use a
   procedural figure, so the whole test suite runs on a fresh clone.
 * `python-multipart` 0.0.22 → 0.0.31 (five advisories on multipart/form parsing; uploads use it).
-* 26 new regression test cases for the above (81 tests in total; all run without model weights or datasets).
+* Windows: the engine no longer imports the Unix-only `resource` module (it failed to import on Windows; found by the
+  first CI run). Peak memory is now correct on Linux (`ru_maxrss` is KiB there, it was reported 1024× too small).
+* 28 new regression test cases for the above (83 tests in total; all run without model weights or datasets).
 
 ### Known limitations
 See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). In short: parallax, dense crowds, permanently hidden
