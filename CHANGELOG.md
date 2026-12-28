@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Added `low_memory` preset (`long_side=480`, `pool=4`, `batch=6`, `max_frames=48`, `direct=False`, `local=False`, `thin_far=True`) for 8 GB machines (#4). On a 10 s 720p synthetic `ffmpeg testsrc` clip (300 frames, Apple M4 16 GB, macOS 27.2), peak RSS dropped from 2220.1 MB (`balanced`) to 576.9 MB (`low_memory`).
+
 ## v0.1.0 (Experimental): 2026-12-28
 
 First public release, introduced in Tech Side Quest EP.007. **Experimental: results vary a lot with the footage.**

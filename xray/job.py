@@ -35,6 +35,8 @@ from .reconstruct import ReconConfig, Reconstructor
 PRESETS = {
     # recon = V1 engine settings (kept for reproducing V1 runs); memory = Phase II temporal memory engine settings.
     # Measured on the synthetic and DAVIS-composite suites; see BENCHMARKS.md and docs/phase2/.
+    "low_memory": dict(long_side=480, recon=dict(max_sources=6, min_sources=2, target_support=2, flow_refine=False, layers=1),
+                       memory=dict(pool=4, batch=6, max_frames=48, direct=False, local=False, thin_far=True)),
     "fast": dict(long_side=640, recon=dict(max_sources=8, min_sources=3, target_support=2, flow_refine=False, layers=1),
                  memory=dict(pool=6, batch=12, max_frames=90, direct=False, local=False, thin_far=True)),
     "balanced": dict(long_side=960, recon=dict(max_sources=14, layers=3),
