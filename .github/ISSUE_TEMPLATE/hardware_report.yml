@@ -1,0 +1,48 @@
+name: Hardware performance report
+description: Tell us how X-RAY runs on your OS / CPU / GPU. Failures are as useful as successes.
+labels: ["hardware report"]
+body:
+  - type: markdown
+    attributes:
+      value: Real runs only, please. Only macOS on an Apple M4 has been tested by the maintainers; every other configuration needs reports like this one.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS (Apple Silicon), Linux, Windows 11, Windows 10, WSL2, Other]
+    validations: {required: true}
+  - type: input
+    id: hw
+    attributes:
+      label: CPU, GPU, RAM, driver / CUDA version
+      placeholder: "Ryzen 7 7840HS, RTX 4060 8 GB, 32 GB, driver 5xx, CUDA 12.8"
+    validations: {required: true}
+  - type: dropdown
+    id: device
+    attributes:
+      label: PyTorch device used (shown by doctor.py)
+      options: [mps, cuda, cpu]
+    validations: {required: true}
+  - type: input
+    id: setup
+    attributes:
+      label: Setup command used
+      placeholder: python3 scripts/setup.py --torch cuda
+    validations: {required: true}
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `python3 scripts/doctor.py`
+      render: text
+    validations: {required: true}
+  - type: textarea
+    id: timings
+    attributes:
+      label: Timings
+      description: Clip length and processing resolution; tracking time; reconstruction time and mode; peak memory if known (shown in the run summary).
+    validations: {required: true}
+  - type: textarea
+    id: problems
+    attributes:
+      label: Errors or problems (log excerpts)
+      render: text

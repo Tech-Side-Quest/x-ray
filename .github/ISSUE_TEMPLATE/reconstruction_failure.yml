@@ -1,0 +1,66 @@
+name: Reconstruction failure
+description: X-RAY left artifacts, ghosts, smears or unresolved holes. Failures are the most useful reports we get.
+labels: ["reconstruction failure"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please **do not attach footage of people who did not agree to it, or footage you have no right to share** (stock clips, YouTube, TV). Screenshots of the Reality Inspector / reality map are often enough. Remove names, paths and faces you cannot share.
+  - type: dropdown
+    id: camera
+    attributes:
+      label: Camera movement
+      options: [Static (tripod), Minor shake (handheld, still), Pan / rotation, Walking / translation, Vehicle-mounted, Not sure]
+    validations: {required: true}
+  - type: input
+    id: subjects
+    attributes:
+      label: Number of subjects removed / protected / other people in frame
+      placeholder: "1 removed, 1 protected, ~5 others"
+    validations: {required: true}
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Reconstruction mode
+      options: [AUTO, PURE, HYBRID, CLEAN PLATE, CLEAN PLATE + environmental restoration, V1]
+    validations: {required: true}
+  - type: input
+    id: res
+    attributes:
+      label: Preset and processing resolution
+      placeholder: "BALANCED, 960x540, 300 frames"
+    validations: {required: true}
+  - type: input
+    id: hw
+    attributes:
+      label: Hardware and OS
+      placeholder: "MacBook Air M4 16 GB, macOS 27 / RTX 3060 12 GB, Ubuntu 24.04"
+    validations: {required: true}
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime of the reconstruction
+      placeholder: "4 min 10 s"
+  - type: input
+    id: coverage
+    attributes:
+      label: Coverage reported (observed / low reliability / unresolved / generated)
+      placeholder: "81 % observed, 14 % low, 5 % unresolved, 0 % generated"
+    validations: {required: true}
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: What is wrong? (frames / timestamps, what you see, what you expected)
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (runtime/server.log excerpt, `python3 scripts/doctor.py` output). Remove anything sensitive.
+      render: text
+  - type: checkboxes
+    id: footage
+    attributes:
+      label: Footage
+      options:
+        - label: I attached or linked footage AND I have the right to share it (I filmed it and everyone visible agreed, or its licence allows it)
+        - label: I am not sharing footage

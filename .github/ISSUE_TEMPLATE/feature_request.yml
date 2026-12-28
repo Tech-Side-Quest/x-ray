@@ -1,0 +1,23 @@
+name: Feature request / research idea
+description: Suggest an improvement, an engine idea or a better way to measure something.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve? (footage type, failure it addresses)
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed approach (papers, prior work, sketches welcome)
+    validations: {required: true}
+  - type: textarea
+    id: measure
+    attributes:
+      label: How would we measure that it helps? (synthetic scene, benchmark metric)
+  - type: textarea
+    id: licence
+    attributes:
+      label: New models or dependencies, and their licences
+      description: Non-commercial models cannot become part of the engine.
